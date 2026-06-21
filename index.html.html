@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giao Bài Tập KHTN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bio:#2E9E5B;     --bio-soft:#E3F7EC;
+    --chem:#8E3FC2;    --chem-soft:#F2E7FB;
+    --phys:#1E78D6;    --phys-soft:#E5F1FD;
+    --earth:#E8821A;   --earth-soft:#FCEDDD;
+    --ink:#222b3a;
+    --paper:#F6F8FC;
+    --line:#E2E7F0;
+    --amber:#FFB833;
+    --good:#2E9E5B;
+    --bad:#E0473C;
+    --shadow: 0 10px 24px -14px rgba(34,43,58,.35);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 8% 10%, rgba(46,158,91,.10), transparent 40%),
+      radial-gradient(circle at 92% 18%, rgba(142,63,194,.10), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(30,120,214,.10), transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0;}
+
+  /* ===== HEADER ===== */
+  header{
+    background:linear-gradient(120deg,var(--bio),var(--phys) 50%,var(--chem));
+    padding:26px 20px 60px;
+    color:#fff;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  header::before, header::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    opacity:.18;
+    background:#fff;
+  }
+  header::before{width:160px;height:160px;top:-60px;left:-40px;}
+  header::after{width:220px;height:220px;bottom:-110px;right:-60px;}
+  header h1{font-size:clamp(26px,4vw,38px);letter-spacing:.02em;position:relative;}
+  header p{margin:8px 0 0;font-weight:700;opacity:.95;position:relative;}
+  .emoji-row{font-size:22px;margin-top:10px;letter-spacing:6px;position:relative;}
+
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:-34px auto 30px;
+    position:relative;
+    width:fit-content;
+    background:#fff;
+    padding:6px;
+    border-radius:999px;
+    box-shadow:var(--shadow);
+  }
+  .tab-btn{
+    border:none;
+    background:transparent;
+    font-family:'Baloo 2',sans-serif;
+    font-size:15px;
+    font-weight:700;
+    padding:11px 22px;
+    border-radius:999px;
+    cursor:pointer;
+    color:#6b7488;
+    transition:.2s;
+  }
+  .tab-btn.active{
+    background:linear-gradient(120deg,var(--bio),var(--phys));
+    color:#fff;
+    box-shadow:0 6px 14px -6px rgba(30,120,214,.6);
+  }
+
+  main{max-width:980px;margin:0 auto;padding:0 18px;}
+  section[hidden]{display:none!important;}
+
+  .panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+  }
+  .panel h2{font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+  .panel .sub{color:#6b7488;font-size:13.5px;margin:0 0 16px;}
+
+  label.field-label{
+    display:block;font-weight:700;font-size:13px;color:#4b5468;
+    margin:14px 0 6px;
+  }
+  input[type=text],input[type=date],input[type=number],select,textarea{
+    width:100%;font-family:inherit;font-size:14.5px;
+    padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+    background:#FBFCFE;color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:60px;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--phys);box-shadow:0 0 0 3px rgba(30,120,214,.15);}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr;}}
+
+  .subject-pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .chip{
+    border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 16px;font-weight:700;font-size:13.5px;cursor:pointer;
+    display:flex;align-items:center;gap:6px;color:#4b5468;transition:.15s;
+  }
+  .chip.bio.sel{background:var(--bio-soft);border-color:var(--bio);color:var(--bio);}
+  .chip.chem.sel{background:var(--chem-soft);border-color:var(--chem);color:var(--chem);}
+  .chip.phys.sel{background:var(--phys-soft);border-color:var(--phys);color:var(--phys);}
+  .chip.earth.sel{background:var(--earth-soft);border-color:var(--earth);color:var(--earth);}
+
+  .group-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .grp-box{
+    border:2px solid var(--line);border-radius:12px;padding:8px 14px;
+    font-weight:700;font-size:13.5px;cursor:pointer;color:#4b5468;background:#fff;
+  }
+  .grp-box.sel{background:var(--amber);border-color:#E59F00;color:#5b4200;}
+
+  .qcard{
+    border:1.5px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;background:#FCFDFF;
+  }
+  .qcard .qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .qcard .qtop b{font-family:'Baloo 2';font-size:14px;color:#4b5468;}
+  .qcard .rm-q{
+    border:none;background:#FBE7E5;color:var(--bad);border-radius:8px;
+    padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer;
+  }
+  .opt-row{display:flex;align-items:center;gap:8px;margin-top:8px;}
+  .opt-row input[type=text]{flex:1;}
+  .opt-row input[type=radio]{width:18px;height:18px;accent-color:var(--good);}
+
+  .row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  button.btn{
+    font-family:'Baloo 2',sans-serif;border:none;border-radius:12px;
+    padding:11px 20px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.15s;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--bio),var(--phys));color:#fff;box-shadow:0 8px 16px -8px rgba(30,120,214,.6);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-outline{background:#fff;border:2px solid var(--line);color:#4b5468;}
+  .btn-outline:hover{border-color:var(--phys);color:var(--phys);}
+  .btn-amber{background:var(--amber);color:#5b4200;}
+
+  /* assignment cards */
+  .a-list{display:grid;gap:14px;margin-top:6px;}
+  .a-card{
+    border-radius:16px;border:1.5px solid var(--line);padding:16px 18px;
+    display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;
+  }
+  .a-card .bar{position:absolute;left:0;top:0;bottom:0;width:6px;}
+  .a-card.bio .bar{background:var(--bio);}
+  .a-card.chem .bar{background:var(--chem);}
+  .a-card.phys .bar{background:var(--phys);}
+  .a-card.earth .bar{background:var(--earth);}
+  .a-card h3{font-size:16px;}
+  .a-card .meta{font-size:12.5px;color:#6b7488;display:flex;gap:14px;flex-wrap:wrap;}
+  .pill{
+    display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;
+  }
+  .pill.bio{background:var(--bio-soft);color:var(--bio);}
+  .pill.chem{background:var(--chem-soft);color:var(--chem);}
+  .pill.phys{background:var(--phys-soft);color:var(--phys);}
+  .pill.earth{background:var(--earth-soft);color:var(--earth);}
+
+  /* ===== STUDENT VIEW ===== */
+  .group-select-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px;}
+  .group-tab{
+    border:2px solid var(--line);background:#fff;border-radius:14px;
+    padding:12px 18px;font-family:'Baloo 2';font-weight:700;font-size:14px;
+    cursor:pointer;color:#4b5468;min-width:90px;text-align:center;
+  }
+  .group-tab.active{background:linear-gradient(120deg,var(--bio),var(--phys));color:#fff;border-color:transparent;}
+
+  .task-card{
+    border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:12px;cursor:pointer;
+    transition:.15s; position:relative;
+  }
+  .task-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+  .task-card .status{
+    position:absolute;right:16px;top:16px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;
+  }
+  .status.todo{background:#FDEBC8;color:#9a6400;}
+  .status.done{background:var(--bio-soft);color:var(--bio);}
+
+  .quiz-area{margin-top:18px;border-top:2px dashed var(--line);padding-top:18px;}
+  .quiz-q{margin-bottom:18px;}
+  .quiz-q .qhead{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-family:'Baloo 2';font-size:14.5px;color:#3a4358;}
+  .quiz-q .crit{font-size:11px;font-weight:700;color:#8a93a8;background:#EEF1F8;border-radius:999px;padding:2px 9px;}
+  .quiz-opt{
+    display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;
+    padding:9px 12px;margin-top:8px;cursor:pointer;font-size:14px;
+  }
+  .quiz-opt:hover{border-color:var(--phys);}
+  .quiz-opt input{accent-color:var(--phys);width:17px;height:17px;}
+  .quiz-opt.correct{background:var(--bio-soft);border-color:var(--good);}
+  .quiz-opt.wrong{background:#FBE7E5;border-color:var(--bad);}
+
+  .result-box{
+    margin-top:18px;border-radius:16px;padding:20px;color:#fff;
+    background:linear-gradient(120deg,var(--bio),var(--phys));
+    display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
+  }
+  .result-score{font-family:'Baloo 2';font-size:40px;font-weight:800;}
+  .result-box .scorewrap{display:flex;flex-direction:column;}
+  .result-box .scorewrap small{font-size:12px;opacity:.9;font-weight:700;}
+  .crit-bars{flex:1;min-width:220px;}
+  .crit-bar-row{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:7px;}
+  .crit-bar-row .name{width:130px;flex-shrink:0;font-weight:700;}
+  .crit-bar-track{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;}
+  .crit-bar-fill{height:100%;background:#fff;border-radius:99px;}
+
+  .leaderboard{display:grid;gap:10px;margin-top:8px;}
+  .lb-row{
+    display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;
+  }
+  .lb-rank{font-family:'Baloo 2';font-weight:800;font-size:16px;width:26px;color:#6b7488;}
+  .lb-rank.r1{color:#E5A100;}.lb-rank.r2{color:#9AA1B5;}.lb-rank.r3{color:#C68E5C;}
+  .lb-name{flex:1;font-weight:700;}
+  .lb-track{flex:2;height:10px;border-radius:99px;background:var(--line);overflow:hidden;}
+  .lb-fill{height:100%;background:linear-gradient(120deg,var(--bio),var(--phys));}
+  .lb-score{font-weight:800;width:60px;text-align:right;font-size:13.5px;}
+
+  .empty{color:#8a93a8;font-size:13.5px;text-align:center;padding:18px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔬 Giao Bài Tập KHTN 🌱</h1>
+  <p>Khoa học tự nhiên THCS — Sinh học · Hoá học · Vật lý · Khoa học Trái Đất</p>
+  <div class="emoji-row">🧪 🌍 ⚡ 🔭 🧫</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="teacher">👩‍🏫 Giáo viên</button>
+  <button class="tab-btn" data-tab="student">🧑‍🎓 Học sinh</button>
+</div>
+
+<main>
+
+<!-- ======================= TEACHER VIEW ======================= -->
+<section id="teacherView">
+
+  <div class="panel">
+    <h2>📝 Tạo nhiệm vụ mới</h2>
+    <p class="sub">Soạn câu hỏi trắc nghiệm, gắn tiêu chí đánh giá, rồi giao cho các nhóm học sinh.</p>
+
+    <label class="field-label">Tên nhiệm vụ</label>
+    <input type="text" id="t-title" placeholder="VD: Tìm hiểu chuỗi thức ăn trong hệ sinh thái ao hồ">
+
+    <label class="field-label">Lĩnh vực</label>
+    <div class="subject-pick" id="subjectPick">
+      <button type="button" class="chip bio sel" data-subj="bio">🌱 Sinh học</button>
+      <button type="button" class="chip chem" data-subj="chem">🧪 Hoá học</button>
+      <button type="button" class="chip phys" data-subj="phys">⚡ Vật lý</button>
+      <button type="button" class="chip earth" data-subj="earth">🌍 Trái Đất</button>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label class="field-label">Mô tả ngắn</label>
+        <textarea id="t-desc" placeholder="Yêu cầu, hướng dẫn cho học sinh..."></textarea>
+      </div>
+      <div>
+        <label class="field-label">Hạn nộp</label>
+        <input type="date" id="t-due">
+        <label class="field-label">Giao cho nhóm</label>
+        <div class="group-pick" id="groupPick"></div>
+      </div>
+    </div>
+
+    <label class="field-label">Câu hỏi trắc nghiệm (chấm điểm tự động)</label>
+    <div id="qList"></div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-outline" id="addQ">➕ Thêm câu hỏi</button>
+    </div>
+
+    <div class="row-actions">
+      <button type="button" class="btn btn-primary" id="publishBtn">🚀 Giao bài cho nhóm đã chọn</button>
+      <button type="button" class="btn btn-outline" id="clearForm">Làm mới form</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📚 Danh sách nhiệm vụ đã giao</h2>
+    <p class="sub">Theo dõi nhóm nào đã nộp và điểm số chấm tự động.</p>
+    <div class="a-list" id="teacherAList"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🏆 Bảng xếp hạng các nhóm</h2>
+    <div class="leaderboard" id="leaderboard"></div>
+  </div>
+</section>
+
+<!-- ======================= STUDENT VIEW ======================= -->
+<section id="studentView" hidden>
+  <div class="panel">
+    <h2>👋 Nhóm của em là?</h2>
+    <div class="group-select-row" id="studentGroupRow"></div>
+  </div>
+
+  <div class="panel">
+    <h2>📋 Bài tập được giao</h2>
+    <div id="studentTaskList" class="a-list"></div>
+  </div>
+
+  <div class="panel" id="quizPanel" hidden>
+    <h2 id="quizTitle">Bài tập</h2>
+    <p class="sub" id="quizDesc"></p>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="row-actions">
+      <button type="button" class="btn btn-amber" id="submitQuiz">✅ Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn btn-outline" id="closeQuiz">Đóng</button>
+    </div>
+    <div id="resultBox"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===================== STATE (in-memory) ===================== */
+const SUBJECTS = {
+  bio:   {label:'Sinh học',         emoji:'🌱', cls:'bio'},
+  chem:  {label:'Hoá học',          emoji:'🧪', cls:'chem'},
+  phys:  {label:'Vật lý',           emoji:'⚡', cls:'phys'},
+  earth: {label:'Khoa học Trái Đất',emoji:'🌍', cls:'earth'},
+};
+const GROUPS = ['Nhóm 1','Nhóm 2','Nhóm 3','Nhóm 4','Nhóm 5'];
+
+let assignments = []; // {id,title,subj,desc,due,groups[],questions[{text,crit,opts[],correct,points}]}
+let submissions = {}; // key `${assignmentId}|${group}` -> {answers:[idx], score, total, byCrit:{}}
+let draftQuestions = [];
+let activeSubject = 'bio';
+let activeGroups = new Set();
+let studentGroup = null;
+let openTaskId = null;
+
+/* ===================== SEED DATA ===================== */
+function seed(){
+  assignments.push({
+    id:'a1', title:'Chuỗi thức ăn trong ao hồ', subj:'bio',
+    desc:'Trả lời các câu hỏi trắc nghiệm về chuỗi và lưới thức ăn.',
+    due:addDays(5), groups:['Nhóm 1','Nhóm 2'],
+    questions:[
+      {text:'Sinh vật nào sau đây là sinh vật sản xuất trong ao hồ?', crit:'Nhận biết',
+       opts:['Tảo lục','Cá rô','Ếch','Vi khuẩn phân huỷ'], correct:0, points:3},
+      {text:'Chuỗi thức ăn thể hiện mối quan hệ nào?', crit:'Hiểu khái niệm',
+       opts:['Quan hệ cạnh tranh','Quan hệ dinh dưỡng','Quan hệ cộng sinh','Quan hệ ký sinh'], correct:1, points:3},
+      {text:'Nếu số lượng tảo giảm mạnh, điều gì có thể xảy ra với cá nhỏ ăn tảo?', crit:'Vận dụng',
+       opts:['Tăng nhanh số lượng','Không ảnh hưởng','Giảm số lượng do thiếu thức ăn','Biến thành sinh vật sản xuất'], correct:2, points:4},
+    ]
+  });
+  assignments.push({
+    id:'a2', title:'Định luật bảo toàn năng lượng', subj:'phys',
+    desc:'Ôn tập về sự chuyển hoá năng lượng trong các hiện tượng vật lý quen thuộc.',
+    due:addDays(7), groups:['Nhóm 2','Nhóm 3'],
+    questions:[
+      {text:'Khi quạt điện hoạt động, điện năng chủ yếu chuyển hoá thành dạng năng lượng nào?', crit:'Nhận biết',
+       opts:['Nhiệt năng','Cơ năng','Quang năng','Hoá năng'], correct:1, points:3},
+      {text:'Năng lượng có thể tự sinh ra hay mất đi không?', crit:'Hiểu khái niệm',
+       opts:['Có thể tự sinh ra','Có thể tự mất đi','Không, chỉ chuyển hoá từ dạng này sang dạng khác','Chỉ mất đi khi trời lạnh'], correct:2, points:3},
+      {text:'Vì sao xe đạp đi mãi sẽ dừng lại nếu không đạp tiếp?', crit:'Vận dụng',
+       opts:['Vì hết năng lượng hoàn toàn','Vì cơ năng chuyển hoá thành nhiệt năng do ma sát','Vì trái đất hút xe lại','Vì bánh xe tự ngừng quay'], correct:1, points:4},
+    ]
+  });
+}
+function addDays(n){
+  const d = new Date(); d.setDate(d.getDate()+n);
+  return d.toISOString().slice(0,10);
+}
+
+/* ===================== TAB SWITCH ===================== */
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const t = b.dataset.tab;
+    document.getElementById('teacherView').hidden = t!=='teacher';
+    document.getElementById('studentView').hidden = t!=='student';
+    if(t==='student') renderStudentTasks();
+  });
+});
+
+/* ===================== TEACHER: SUBJECT PICK ===================== */
+document.getElementById('subjectPick').addEventListener('click', e=>{
+  const btn = e.target.closest('.chip'); if(!btn) return;
+  activeSubject = btn.dataset.subj;
+  document.querySelectorAll('#subjectPick .chip').forEach(c=>c.classList.remove('sel'));
+  btn.classList.add('sel');
+});
+
+/* ===================== TEACHER: GROUP PICK ===================== */
+function renderGroupPick(){
+  const el = document.getElementById('groupPick');
+  el.innerHTML = GROUPS.map(g=>`<button type="button" class="grp-box" data-g="${g}">${g}</button>`).join('');
+}
+document.getElementById('groupPick').addEventListener('click', e=>{
+  const btn = e.target.closest('.grp-box'); if(!btn) return;
+  const g = btn.dataset.g;
+  if(activeGroups.has(g)){ activeGroups.delete(g); btn.classList.remove('sel'); }
+  else { activeGroups.add(g); btn.classList.add('sel'); }
+});
+
+/* ===================== TEACHER: QUESTION BUILDER ===================== */
+function addQuestion(){
+  draftQuestions.push({text:'',crit:'Nhận biết',opts:['','','',''],correct:0,points:3});
+  renderQList();
+}
+function renderQList(){
+  const el = document.getElementById('qList');
+  el.innerHTML = draftQuestions.map((q,qi)=>`
+    <div class="qcard" data-qi="${qi}">
+      <div class="qtop"><b>Câu ${qi+1}</b><button type="button" class="rm-q" data-rm="${qi}">Xoá</button></div>
+      <label class="field-label">Nội dung câu hỏi</label>
+      <input type="text" class="q-text" data-qi="${qi}" value="${escapeAttr(q.text)}" placeholder="Nhập câu hỏi...">
+      <div class="grid2">
+        <div>
+          <label class="field-label">Tiêu chí đánh giá</label>
+          <select class="q-crit" data-qi="${qi}">
+            ${['Nhận biết','Hiểu khái niệm','Vận dụng','Phân tích'].map(c=>`<option ${c===q.crit?'selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Điểm</label>
+          <input type="number" min="1" max="10" class="q-points" data-qi="${qi}" value="${q.points}">
+        </div>
+      </div>
+      <label class="field-label">Đáp án (chọn nút tròn cho đáp án đúng)</label>
+      ${q.opts.map((o,oi)=>`
+        <div class="opt-row">
+          <input type="radio" name="correct-${qi}" data-qi="${qi}" data-oi="${oi}" ${q.correct===oi?'checked':''}>
+          <input type="text" class="q-opt" data-qi="${qi}" data-oi="${oi}" value="${escapeAttr(o)}" placeholder="Lựa chọn ${oi+1}">
+        </div>`).join('')}
+    </div>
+  `).join('') || `<p class="empty">Chưa có câu hỏi nào. Bấm "Thêm câu hỏi" để bắt đầu.</p>`;
+}
+function escapeAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+document.getElementById('addQ').addEventListener('click', addQuestion);
+
+document.getElementById('qList').addEventListener('click', e=>{
+  const rm = e.target.closest('.rm-q');
+  if(rm){ draftQuestions.splice(+rm.dataset.rm,1); renderQList(); }
+});
+document.getElementById('qList').addEventListener('input', e=>{
+  const t = e.target;
+  const qi = +t.dataset.qi;
+  if(t.classList.contains('q-text')) draftQuestions[qi].text = t.value;
+  if(t.classList.contains('q-points')) draftQuestions[qi].points = +t.value || 1;
+  if(t.classList.contains('q-opt')) draftQuestions[qi].opts[+t.dataset.oi] = t.value;
+  if(t.classList.contains('q-crit')) draftQuestions[qi].crit = t.value;
+});
+document.getElementById('qList').addEventListener('change', e=>{
+  const t = e.target;
+  if(t.type==='radio'){ draftQuestions[+t.dataset.qi].correct = +t.dataset.oi; }
+});
+
+/* ===================== TEACHER: PUBLISH ===================== */
+document.getElementById('publishBtn').addEventListener('click', ()=>{
+  const title = document.getElementById('t-title').value.trim();
+  const desc = document.getElementById('t-desc').value.trim();
+  const due = document.getElementById('t-due').value;
+  if(!title){ alert('Vui lòng nhập tên nhiệm vụ.'); return; }
+  if(activeGroups.size===0){ alert('Vui lòng chọn ít nhất một nhóm để giao bài.'); return; }
+  if(draftQuestions.length===0){ alert('Vui lòng thêm ít nhất một câu hỏi.'); return; }
+  for(const q of draftQuestions){
+    if(!q.text.trim() || q.opts.some(o=>!o.trim())){
+      alert('Vui lòng điền đầy đủ nội dung câu hỏi và 4 lựa chọn.'); return;
+    }
+  }
+  assignments.push({
+    id:'a'+Date.now(), title, subj:activeSubject, desc,
+    due: due || addDays(7),
+    groups:[...activeGroups],
+    questions: JSON.parse(JSON.stringify(draftQuestions))
+  });
+  resetForm();
+  renderTeacherList();
+  renderLeaderboard();
+  alert('🎉 Đã giao bài tập cho ' + activeGroups.size + ' nhóm!');
+});
+function resetForm(){
+  document.getElementById('t-title').value='';
+  document.getElementById('t-desc').value='';
+  document.getElementById('t-due').value='';
+  draftQuestions = [];
+  activeGroups = new Set();
+  document.querySelectorAll('#groupPick .grp-box').forEach(b=>b.classList.remove('sel'));
+  renderQList();
+}
+document.getElementById('clearForm').addEventListener('click', resetForm);
+
+/* ===================== TEACHER: ASSIGNMENT LIST ===================== */
+function renderTeacherList(){
+  const el = document.getElementById('teacherAList');
+  if(assignments.length===0){ el.innerHTML = `<p class="empty">Chưa có nhiệm vụ nào được giao.</p>`; return; }
+  el.innerHTML = assignments.map(a=>{
+    const s = SUBJECTS[a.subj];
+    const subRows = a.groups.map(g=>{
+      const sub = submissions[a.id+'|'+g];
+      return `<span class="pill ${s.cls}">${g}: ${sub ? sub.score+'/'+sub.total+' điểm ✅' : 'chưa nộp ⏳'}</span>`;
+    }).join(' ');
+    return `<div class="a-card ${s.cls}">
+      <div class="bar"></div>
+      <h3>${s.emoji} ${a.title}</h3>
+      <div class="meta"><span class="pill ${s.cls}">${s.label}</span><span>📅 Hạn: ${a.due}</span><span>❓ ${a.questions.length} câu</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">${subRows}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ===================== LEADERBOARD ===================== */
+function renderLeaderboard(){
+  const totals = {};
+  GROUPS.forEach(g=>totals[g]=0);
+  let max = 1;
+  Object.entries(submissions).forEach(([key,sub])=>{
+    const g = key.split('|')[1];
+    totals[g] = (totals[g]||0) + sub.score;
+  });
+  Object.values(totals).forEach(v=>{ if(v>max) max=v; });
+  const ranked = Object.entries(totals).sort((a,b)=>b[1]-a[1]);
+  const el = document.getElementById('leaderboard');
+  if(ranked.every(([,v])=>v===0)){
+    el.innerHTML = `<p class="empty">Chưa có nhóm nào nộp bài.</p>`;
+    return;
+  }
+  el.innerHTML = ranked.map(([g,v],i)=>`
+    <div class="lb-row">
+      <div class="lb-rank ${i===0?'r1':i===1?'r2':i===2?'r3':''}">${i+1}</div>
+      <div class="lb-name">${g}</div>
+      <div class="lb-track"><div class="lb-fill" style="width:${(v/max*100)}%"></div></div>
+      <div class="lb-score">${v} đ</div>
+    </div>`).join('');
+}
+
+/* ===================== STUDENT: GROUP SELECT ===================== */
+function renderStudentGroups(){
+  const el = document.getElementById('studentGroupRow');
+  el.innerHTML = GROUPS.map(g=>`<button type="button" class="group-tab ${g===studentGroup?'active':''}" data-g="${g}">${g}</button>`).join('');
+}
+document.getElementById('studentGroupRow').addEventListener('click', e=>{
+  const b = e.target.closest('.group-tab'); if(!b) return;
+  studentGroup = b.dataset.g;
+  renderStudentGroups();
+  renderStudentTasks();
+  document.getElementById('quizPanel').hidden = true;
+});
+
+/* ===================== STUDENT: TASK LIST ===================== */
+function renderStudentTasks(){
+  const el = document.getElementById('studentTaskList');
+  if(!studentGroup){ el.innerHTML = `<p class="empty">Hãy chọn nhóm của em phía trên trước nhé!</p>`; return; }
+  const tasks = assignments.filter(a=>a.groups.includes(studentGroup));
+  if(tasks.length===0){ el.innerHTML = `<p class="empty">${studentGroup} chưa được giao bài tập nào.</p>`; return; }
+  el.innerHTML = tasks.map(a=>{
+    const s = SUBJECTS[a.subj];
+    const sub = submissions[a.id+'|'+studentGroup];
+    return `<div class="task-card ${s.cls}" data-id="${a.id}" style="border-left:6px solid var(--${s.cls})">
+      <span class="status ${sub?'done':'todo'}">${sub ? '✅ '+sub.score+'/'+sub.total+' điểm' : '⏳ Chưa làm'}</span>
+      <h3>${s.emoji} ${a.title}</h3>
+      <div class="meta"><span class="pill ${s.cls}">${s.label}</span><span>📅 Hạn: ${a.due}</span><span>❓ ${a.questions.length} câu hỏi</span></div>
+    </div>`;
+  }).join('');
+}
+document.getElementById('studentTaskList').addEventListener('click', e=>{
+  const card = e.target.closest('.task-card'); if(!card) return;
+  openTask(card.dataset.id);
+});
+
+/* ===================== STUDENT: QUIZ ===================== */
+let currentAnswers = [];
+function openTask(id){
+  openTaskId = id;
+  const a = assignments.find(x=>x.id===id);
+  const s = SUBJECTS[a.subj];
+  document.getElementById('quizPanel').hidden = false;
+  document.getElementById('quizTitle').textContent = s.emoji+' '+a.title;
+  document.getElementById('quizDesc').textContent = a.desc;
+  currentAnswers = new Array(a.questions.length).fill(null);
+
+  const existing = submissions[a.id+'|'+studentGroup];
+  document.getElementById('quizArea').innerHTML = a.questions.map((q,qi)=>`
+    <div class="quiz-q" data-qi="${qi}">
+      <div class="qhead"><span>Câu ${qi+1}. ${q.text}</span><span class="crit">${q.crit} · ${q.points}đ</span></div>
+      ${q.opts.map((o,oi)=>`
+        <label class="quiz-opt" data-qi="${qi}" data-oi="${oi}">
+          <input type="radio" name="quiz-${qi}" value="${oi}">
+          <span>${o}</span>
+        </label>`).join('')}
+    </div>
+  `).join('');
+  document.getElementById('resultBox').innerHTML = '';
+  document.getElementById('submitQuiz').hidden = !!existing;
+  if(existing) showResult(a, existing);
+  document.getElementById('quizPanel').scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('quizArea').addEventListener('click', e=>{
+  const opt = e.target.closest('.quiz-opt'); if(!opt) return;
+  const qi = +opt.dataset.qi, oi = +opt.dataset.oi;
+  currentAnswers[qi] = oi;
+  opt.querySelector('input').checked = true;
+});
+document.getElementById('closeQuiz').addEventListener('click', ()=>{
+  document.getElementById('quizPanel').hidden = true;
+});
+
+document.getElementById('submitQuiz').addEventListener('click', ()=>{
+  const a = assignments.find(x=>x.id===openTaskId);
+  if(currentAnswers.some(x=>x===null)){
+    if(!confirm('Em chưa trả lời hết các câu hỏi. Vẫn muốn nộp bài?')) return;
+  }
+  let score=0, total=0;
+  const byCrit = {};
+  a.questions.forEach((q,qi)=>{
+    total += q.points;
+    byCrit[q.crit] = byCrit[q.crit] || {got:0,max:0};
+    byCrit[q.crit].max += q.points;
+    const isCorrect = currentAnswers[qi]===q.correct;
+    if(isCorrect){ score += q.points; byCrit[q.crit].got += q.points; }
+    // visual feedback
+    document.querySelectorAll(`.quiz-opt[data-qi="${qi}"]`).forEach(opt=>{
+      const oi = +opt.dataset.oi;
+      if(oi===q.correct) opt.classList.add('correct');
+      else if(oi===currentAnswers[qi]) opt.classList.add('wrong');
+    });
+  });
+  const sub = {answers:[...currentAnswers], score, total, byCrit};
+  submissions[a.id+'|'+studentGroup] = sub;
+  document.getElementById('submitQuiz').hidden = true;
+  showResult(a, sub);
+  renderStudentTasks();
+  renderTeacherList();
+  renderLeaderboard();
+});
+
+function showResult(a, sub){
+  const pct = Math.round(sub.score/sub.total*100);
+  const grade = pct>=90?'Xuất sắc 🌟':pct>=75?'Giỏi 👍':pct>=60?'Khá 🙂':pct>=40?'Trung bình 🙃':'Cần cố gắng hơn 💪';
+  const critRows = Object.entries(sub.byCrit).map(([c,v])=>`
+    <div class="crit-bar-row">
+      <div class="name">${c}</div>
+      <div class="crit-bar-track"><div class="crit-bar-fill" style="width:${Math.round(v.got/v.max*100)}%"></div></div>
+      <div>${v.got}/${v.max}</div>
+    </div>`).join('');
+  document.getElementById('resultBox').innerHTML = `
+    <div class="result-box">
+      <div class="scorewrap">
+        <div class="result-score">${sub.score}/${sub.total}</div>
+        <small>${grade} · ${pct}%</small>
+      </div>
+      <div class="crit-bars">${critRows}</div>
+    </div>`;
+}
+
+/* ===================== INIT ===================== */
+seed();
+renderGroupPick();
+renderQList();
+renderTeacherList();
+renderLeaderboard();
+renderStudentGroups();
+</script>
+</body>
+</html>
